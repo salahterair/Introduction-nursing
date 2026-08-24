@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدخل في الإدارة التمريضية — تمري 101</title>
+<style>
+:root{
+  --blue-900:#0d2a52; --blue-800:#123a6b; --blue-700:#1a4f8a;
+  --blue-600:#2464a8; --blue-500:#2f7bc4; --blue-100:#e8f1fb;
+  --blue-050:#f4f8fd; --ink:#1c2733; --grey:#5a6b7b; --line:#d5e0ec;
+  --white:#fff; --amber-bg:#fff8e6; --amber-line:#e6c65a;
+  --green-bg:#e9f7ee; --green-line:#8fd3a6; --shadow:0 2px 10px rgba(13,42,82,.08);
+  --navh:60px; --orange:#e8891a;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Segoe UI","Noto Sans Arabic",Arial,sans-serif;
+  color:var(--ink); background:var(--blue-050); line-height:1.7;
+  -webkit-text-size-adjust:100%; padding-bottom:var(--navh);
+}
+header{
+  background:linear-gradient(135deg,var(--blue-800),var(--blue-600));
+  color:#fff; padding:16px 16px 14px; text-align:center;
+}
+.header-inner{display:flex;align-items:center;justify-content:center;gap:14px;max-width:820px;margin:0 auto;}
+.header-logo{width:62px;height:62px;border-radius:8px;object-fit:contain;background:#fff;flex-shrink:0;padding:3px;}
+.header-logo-fallback{width:62px;height:62px;border-radius:8px;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--blue-800);font-weight:700;text-align:center;line-height:1.3;padding:4px;}
+.header-text{text-align:right;flex:1;}
+header h1{font-size:1.25rem;margin:0 0 4px;font-weight:700;line-height:1.3;}
+header p{margin:0;font-size:.82rem;opacity:.9;font-style:italic;}
+main{max-width:820px;margin:0 auto;padding:16px 14px 30px;}
+.tab{display:none;}
+.tab.active{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+/* Collapsible sections */
+.section{background:#fff;border:1px solid var(--line);border-radius:12px;
+  margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow);}
+.section>.sec-head{display:flex;align-items:center;justify-content:space-between;
+  gap:10px;cursor:pointer;user-select:none;padding:14px 16px;background:var(--blue-100);}
+.section>.sec-head h2{margin:0;font-size:1.02rem;color:var(--blue-800);font-weight:700;}
+.section>.sec-head .chev{color:var(--blue-600);font-size:1rem;transition:transform .2s;flex:none;}
+.section.open>.sec-head .chev{transform:rotate(90deg);}
+.sec-body{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;}
+.section.open .sec-body{max-height:none;padding:14px 16px 18px;}
+.sec-body h3{color:var(--blue-700);font-size:.98rem;margin:16px 0 6px;}
+.sec-body h4{color:var(--blue-600);font-size:.9rem;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.3px;}
+.sec-body p{margin:8px 0;font-size:.94rem;}
+.sec-body ul,.sec-body ol{margin:8px 0;padding-right:20px;padding-left:0;}
+.sec-body li{margin:5px 0;font-size:.94rem;}
+.sec-body strong{color:var(--blue-900);}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid var(--line);border-radius:8px;}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:.86rem;}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top;}
+th{background:var(--blue-700);color:#fff;font-weight:600;}
+tr:nth-child(even) td{background:var(--blue-050);}
+
+/* Callouts */
+.callout{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.9rem;}
+.callout.clinical{background:var(--blue-100);border-right:4px solid var(--blue-600);}
+.callout.exam{background:var(--amber-bg);border-right:4px solid var(--amber-line);}
+.callout .lbl{display:block;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;color:var(--blue-800);}
+.callout.exam .lbl{color:#9a7b16;}
+
+/* Flashcards */
+.intro{font-size:.92rem;color:var(--grey);margin:4px 0 16px;}
+.fc-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+.flashcard{perspective:1200px;min-height:150px;cursor:pointer;}
+.fc-inner{position:relative;width:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d;}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg);}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:16px;
+  display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow);}
+.fc-front{background:linear-gradient(135deg,var(--blue-700),var(--blue-500));color:#fff;}
+.fc-front .fc-q{font-size:.98rem;font-weight:600;}
+.fc-front .fc-hint{font-size:.72rem;opacity:.8;margin-top:10px;text-transform:uppercase;letter-spacing:.5px;}
+.fc-back{background:#fff;border:1px solid var(--line);transform:rotateY(180deg);}
+.fc-back .fc-a{font-size:.9rem;color:var(--ink);}
+.fc-back .fc-cat{font-size:.7rem;color:var(--blue-600);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+
+/* Glossary */
+.gl-search{width:100%;padding:11px 14px;font-size:.95rem;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:14px;outline:none;text-align:right;direction:rtl;}
+.gl-search:focus{border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100);}
+.gl-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);}
+.gl-item dt{font-weight:700;color:var(--blue-800);font-size:.95rem;margin-bottom:3px;}
+.gl-item dd{margin:0;font-size:.9rem;color:var(--ink);}
+.gl-none{color:var(--grey);font-style:italic;padding:10px;}
+
+/* MCQ */
+.mcq-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.mcq-progress-txt{font-size:.82rem;color:var(--grey);font-weight:600;}
+.mcq-bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;flex:1;}
+.mcq-bar>span{display:block;height:100%;background:var(--blue-500);width:0;transition:width .3s;}
+.mcq-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);}
+.mcq-num{font-size:.72rem;font-weight:700;color:var(--blue-600);text-transform:uppercase;letter-spacing:.5px;}
+.mcq-q{font-size:.98rem;font-weight:600;margin:6px 0 14px;}
+.mcq-opt{display:block;width:100%;text-align:right;background:var(--blue-050);border:1.5px solid var(--line);
+  border-radius:9px;padding:12px 13px;margin-bottom:9px;font-size:.92rem;cursor:pointer;transition:all .15s;color:var(--ink);direction:rtl;}
+.mcq-opt:hover:not(:disabled){border-color:var(--blue-500);background:var(--blue-100);}
+.mcq-opt:disabled{cursor:default;}
+.mcq-opt.correct{background:var(--green-bg);border-color:var(--green-line);font-weight:600;}
+.mcq-opt.wrong{background:#fdecec;border-color:#e39191;}
+.mcq-opt .mark{float:left;font-weight:700;}
+.mcq-explain{margin-top:12px;padding:11px 13px;background:var(--blue-050);border-right:4px solid var(--blue-600);
+  border-radius:6px;font-size:.88rem;display:none;}
+.mcq-explain.show{display:block;}
+.mcq-explain .lbl{font-weight:700;color:var(--blue-800);font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;}
+.mcq-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;}
+.btn{background:var(--blue-600);color:#fff;border:none;border-radius:9px;padding:11px 20px;font-size:.92rem;font-weight:600;cursor:pointer;}
+.btn:hover:not(:disabled){background:var(--blue-700);}
+.btn:disabled{opacity:.4;cursor:default;}
+.btn.ghost{background:#fff;color:var(--blue-700);border:1.5px solid var(--blue-600);}
+.mcq-result{background:linear-gradient(135deg,var(--blue-700),var(--blue-500));color:#fff;border-radius:12px;
+  padding:26px 18px;text-align:center;box-shadow:var(--shadow);}
+.mcq-result .big{font-size:2rem;font-weight:700;margin-bottom:4px;}
+.mcq-result .sub{opacity:.9;font-size:.9rem;margin-bottom:16px;}
+
+/* Bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:100;height:var(--navh);
+  background:var(--blue-900);display:flex;box-shadow:0 -2px 12px rgba(13,42,82,.25);}
+nav button{flex:1;background:none;border:none;color:#9db6d4;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:.68rem;font-weight:600;padding:6px 2px;transition:color .15s;}
+nav button .ico{font-size:1.2rem;line-height:1;}
+nav button.active{color:#fff;}
+nav button.active .ico{transform:translateY(-1px);}
+footer{text-align:center;padding:16px 14px 4px;font-size:.8rem;color:var(--grey);}
+footer strong{color:var(--blue-800);}
+@media(min-width:640px){
+  header h1{font-size:1.6rem;}
+  header p{font-size:.9rem;}
+  .header-logo,.header-logo-fallback{width:80px;height:80px;}
+  .fc-grid{grid-template-columns:1fr 1fr;}
+  nav button{font-size:.75rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <img class="header-logo"
+         src="https://drive.google.com/thumbnail?id=1YAAJD4hejL2uH2UKWNe0V-H6fnHu5YJF&sz=w200"
+         alt="شعار معهد الطموح"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <div class="header-logo-fallback" style="display:none;">معهد الطموح</div>
+    <div class="header-text">
+      <h1>مدخل في الإدارة التمريضية</h1>
+      <p>الوحدة الأولى — تمري 101 | برنامج دبلوم إدارة التمريض</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══════════════ LECTURE TAB ═══════════════ -->
+<section class="tab active" id="lecture">
+
+  <!-- ── SECTION 1: تعريف الإدارة التمريضية ── -->
+  <div class="section open">
+    <div class="sec-head"><h2>المحور الأول: تعريف الإدارة التمريضية</h2><span class="chev">&#9656;</span></div>
+    <div class="sec-body">
+
+      <h3>ما هي الإدارة؟ — المفهوم الأساسي</h3>
+      <p><strong>"الإدارة هي فن تحقيق الأهداف من خلال الآخرين."</strong> — Mary Parker Follett</p>
+      <p>يقوم مفهوم الإدارة على ثلاثة أركان متكاملة:</p>
+      <ul>
+        <li><strong>تحقيق الأهداف:</strong> الوصول إلى النتائج المرجوة بكفاءة وفاعلية وفق معايير محددة.</li>
+        <li><strong>قيادة الآخرين:</strong> توجيه الفريق، تنسيق جهودهم، وبناء روح العمل الجماعي.</li>
+        <li><strong>إدارة الموارد:</strong> الاستخدام الأمثل للموارد البشرية والمادية والمعلوماتية.</li>
+      </ul>
+
+      <h3>تعريف الإدارة التمريضية</h3>
+      <p>الإدارة التمريضية هي <strong>العلم والفن</strong> الذي يُعنى بتنظيم وتوجيه وتنسيق جهود الفريق التمريضي، بهدف تقديم رعاية صحية متميزة للمرضى، مع الاستخدام الأمثل للموارد البشرية والمادية المتاحة، في إطار أهداف المنشأة الصحية ومعاييرها.</p>
+      <ul>
+        <li><strong>Clement (2000):</strong> تطبيق وظائف الإدارة الأربع — التخطيط والتنظيم والتوجيه والرقابة — في بيئة الرعاية التمريضية لتحقيق الأهداف المؤسسية.</li>
+        <li><strong>جرادات وآخرون (2017):</strong> منظومة متكاملة من الأنشطة الإدارية التي تهدف إلى ضمان جودة الرعاية التمريضية وكفاءة العمل في المنشآت الصحية.</li>
+      </ul>
+
+      <h3>عناصر الإدارة التمريضية الخمسة</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>العنصر</th><th>الوصف</th></tr></thead>
+        <tbody>
+          <tr><td>الموارد البشرية</td><td>الكوادر التمريضية، توزيعهم وتوجيههم.</td></tr>
+          <tr><td>الموارد المادية</td><td>معدات، أدوية، بنية تحتية.</td></tr>
+          <tr><td>الموارد المعلوماتية</td><td>سجلات، توثيق، قواعد بيانات.</td></tr>
+          <tr><td>البيئة المؤسسية</td><td>ثقافة المنشأة، سياسات، أنظمة.</td></tr>
+          <tr><td>معايير الجودة</td><td>اعتماد، مؤشرات أداء، تحسين مستمر.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>مستويات الإدارة التمريضية</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>المستوى</th><th>المنصب</th><th>المهام الرئيسية</th></tr></thead>
+        <tbody>
+          <tr><td><strong>الإدارة العليا</strong></td><td>مدير التمريض / CNO</td><td>رسم السياسات العامة، الإشراف الاستراتيجي، التنسيق مع إدارة المستشفى.</td></tr>
+          <tr><td><strong>الإدارة الوسطى</strong></td><td>مشرف التمريض / Nursing Supervisor</td><td>الإشراف على رؤساء الوحدات، ربط الإدارة العليا بالتنفيذية، متابعة الجودة.</td></tr>
+          <tr><td><strong>الإدارة التنفيذية</strong></td><td>رئيس التمريض في الوحدة / Charge Nurse</td><td>الإشراف اليومي على الفريق، تنظيم الجدول، التعامل المباشر مع المرضى.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="callout clinical">
+        <span class="lbl">الارتباط السريري</span>
+        في المملكة العربية السعودية، تستهدف رؤية 2030 رفع جودة الرعاية الصحية وتوطين المهن الصحية. معايير هيئة الاعتماد الصحي (CBAHI / JCI) تشترط كفاءة الإدارة التمريضية للحصول على الاعتماد المؤسسي.
+      </div>
+
+      <div class="callout exam">
+        <span class="lbl">نقطة للامتحان</span>
+        الإدارة التمريضية <strong>علم وفن معاً</strong> — ليست مجرد إجراءات إدارية. الفرق بين مستوياتها الثلاثة (العليا / الوسطى / التنفيذية) سؤال متكرر في الامتحانات.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: أهمية الإدارة التمريضية ── -->
+  <div class="section">
+    <div class="sec-head"><h2>المحور الثاني: أهمية الإدارة التمريضية</h2><span class="chev">&#9656;</span></div>
+    <div class="sec-body">
+
+      <p><strong>"نجاح الرعاية التمريضية لا يعتمد فقط على مهارة الممرض الفردية، بل على كفاءة المنظومة الإدارية التي يعمل من خلالها."</strong></p>
+
+      <h3>أرقام تؤكد الأهمية</h3>
+      <ul>
+        <li><strong>70%</strong> من أخطاء التمريض يمكن تفاديها بنظام إداري سليم.</li>
+        <li><strong>40%</strong> ارتفاع في رضا المرضى في المستشفيات ذات الإدارة التمريضية الجيدة.</li>
+        <li><strong>3×</strong> أعلى معدل ترك الوظيفة في بيئات العمل التمريضي سيئة الإدارة.</li>
+      </ul>
+
+      <h3>أهمية الإدارة التمريضية للمريض</h3>
+      <ul>
+        <li>ضمان استمرارية الرعاية التمريضية على مدار الساعة دون انقطاع.</li>
+        <li>تقليل الأخطاء التمريضية من خلال التوثيق والمتابعة المنتظمة.</li>
+        <li>رفع جودة الخدمة الصحية المقدمة وزيادة رضا المريض.</li>
+        <li>التنسيق الفعّال مع الفريق الطبي لتقديم رعاية متكاملة.</li>
+      </ul>
+
+      <h3>أهمية الإدارة التمريضية للفريق التمريضي</h3>
+      <ul>
+        <li><strong>توزيع عادل لعبء العمل:</strong> تضمن توزيعاً منصفاً للمهام وعدم إرهاق أفراد الفريق.</li>
+        <li><strong>التطوير المهني المستمر:</strong> توفير التدريب يرفع كفاءة الممرضين ويزيد انتمائهم.</li>
+        <li><strong>بيئة عمل إيجابية:</strong> تبني ثقافة الاحترام والتواصل البناء داخل الفريق.</li>
+        <li><strong>وضوح الأدوار والمسؤوليات:</strong> تحديد المهام يقلل الصراعات ويزيد الرضا الوظيفي.</li>
+      </ul>
+
+      <h3>أهمية الإدارة التمريضية للمنشأة الصحية</h3>
+      <ul>
+        <li>كفاءة في استخدام الموارد وتقليل الهدر.</li>
+        <li>تحقيق معايير الاعتماد المؤسسي (CBAHI / JCI).</li>
+        <li>ترجمة الأهداف المؤسسية إلى مؤشرات أداء قابلة للقياس.</li>
+        <li>تقليل معدل دوران الكوادر وتوفير تكاليف التوظيف.</li>
+      </ul>
+
+      <h3>الإدارة الجيدة مقابل الإدارة الضعيفة</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>الإدارة الجيدة ✓</th><th>الإدارة الضعيفة ✗</th></tr></thead>
+        <tbody>
+          <tr><td>استمرارية الرعاية وعدم الانقطاع.</td><td>فوضى وتداخل في الأدوار والمهام.</td></tr>
+          <tr><td>فريق متحفز ورضا وظيفي مرتفع.</td><td>إرهاق الكوادر ومعدل دوران مرتفع.</td></tr>
+          <tr><td>تقليل الأخطاء الطبية والتمريضية.</td><td>ارتفاع نسبة الأخطاء والمضاعفات.</td></tr>
+          <tr><td>تحقيق معايير الاعتماد المؤسسي.</td><td>فشل في تحقيق معايير الاعتماد.</td></tr>
+          <tr><td>استخدام أمثل للموارد المتاحة.</td><td>هدر في الموارد والوقت والجهد.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="callout clinical">
+        <span class="lbl">الارتباط السريري</span>
+        في الوحدات التي تتمتع بإدارة تمريضية فعّالة، يقلّ معدل الإصابة بمضاعفات الاستشفاء كالتقرحات والعدوى المكتسبة بشكل ملحوظ، وتتحسن معدلات رضا المرضى وذويهم.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: المبادئ الأساسية ── -->
+  <div class="section">
+    <div class="sec-head"><h2>المحور الثالث: المبادئ الأساسية للإدارة التمريضية</h2><span class="chev">&#9656;</span></div>
+    <div class="sec-body">
+
+      <p>استمدت الإدارة التمريضية مبادئها من العلوم الإدارية العامة، ولا سيما نظرية <strong>هنري فايول</strong> في المبادئ الأربعة عشر للإدارة (1916)، وقد تم تكييفها لتناسب بيئة الرعاية الصحية وخصوصية العمل التمريضي.</p>
+
+      <h3>المبدأ الأول: وحدة الأمر (Unity of Command)</h3>
+      <p><strong>التعريف:</strong> يتلقى كل ممرض تعليماته ومهامه من <strong>مشرف واحد فقط</strong>.</p>
+      <ul>
+        <li><strong>التطبيق:</strong> لا يتلقى ممرض الجناح توجيهات من أكثر من مشرف في وقت واحد — مما يمنع الارتباك وتعارض الأوامر.</li>
+        <li><strong>الارتباط السريري:</strong> في بيئة الطوارئ، يعمل كل ممرض تحت إشراف Charge Nurse واحد لضمان الاستجابة السريعة والمنظمة.</li>
+      </ul>
+
+      <h3>المبدأ الثاني: تقسيم العمل (Division of Work)</h3>
+      <p><strong>التعريف:</strong> توزيع المهام التمريضية على أفراد الفريق وفق تخصصاتهم وكفاءاتهم لرفع الكفاءة والدقة.</p>
+      <ul>
+        <li>ممرض أدوية ← إعطاء الأدوية وتسجيلها.</li>
+        <li>ممرض جروح ← تغيير الضمادات والعناية.</li>
+        <li>ممرض رعاية مريض ← الاستحمام، التغذية، القياسات.</li>
+      </ul>
+      <p><strong>الفائدة:</strong> رفع الكفاءة بالتخصص، تقليل الأخطاء، الإنجاز السريع للمهام المتعددة.</p>
+
+      <h3>المبدأ الثالث: نطاق الإشراف (Span of Control)</h3>
+      <p><strong>التعريف:</strong> عدد الممرضين الذين يستطيع المشرف الواحد الإشراف عليهم بفاعلية في آنٍ واحد.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>النطاق</th><th>البيئة</th><th>الحكم</th></tr></thead>
+        <tbody>
+          <tr><td>5–7 ممرضين</td><td>وحدات العناية المركزة (ICU)</td><td>مثالي</td></tr>
+          <tr><td>8–10 ممرضين</td><td>الأجنحة العادية</td><td>مقبول</td></tr>
+          <tr><td>أكثر من 15</td><td>أي بيئة</td><td>يُضعف الإشراف ويزيد الأخطاء</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>المبدأ الرابع: التسلسل الهرمي (Chain of Command)</h3>
+      <p><strong>التعريف:</strong> تدرّج السلطة والصلاحيات من الأعلى إلى الأسفل عبر مستويات إدارية واضحة.</p>
+      <ol>
+        <li>مدير التمريض (CNO)</li>
+        <li>مشرف التمريض (Nursing Supervisor)</li>
+        <li>رئيس التمريض في الوحدة (Charge Nurse)</li>
+        <li>الممرض المنفذ</li>
+      </ol>
+
+      <h3>المبدأ الخامس: التفويض والمسؤولية (Delegation)</h3>
+      <p><strong>التعريف:</strong> منح المرؤوس صلاحية تنفيذ مهمة محددة مع الاحتفاظ بالمسؤولية النهائية عنها.</p>
+      <ul>
+        <li><strong>ما يجب توافره في التفويض الصحيح:</strong> تحديد المهمة بوضوح، منح الصلاحية اللازمة، المتابعة والمساءلة.</li>
+        <li><strong>أخطاء شائعة:</strong> التفويض دون متابعة، تفويض مهمة بلا صلاحية، التفويض الزائد الذي يُضعف الرقابة.</li>
+      </ul>
+
+      <h3>ملخص المبادئ الخمسة</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>المبدأ</th><th>التعريف المختصر</th><th>الفائدة</th></tr></thead>
+        <tbody>
+          <tr><td>وحدة الأمر</td><td>تلقي التعليمات من مشرف واحد فقط.</td><td>تجنب التعارض وتشتت الممرض.</td></tr>
+          <tr><td>تقسيم العمل</td><td>توزيع المهام وفق التخصص والكفاءة.</td><td>رفع الدقة والسرعة في تنفيذ المهام.</td></tr>
+          <tr><td>نطاق الإشراف</td><td>تحديد عدد المشرَفين لكل مشرف.</td><td>ضمان إشراف فعّال ومتابعة مستمرة.</td></tr>
+          <tr><td>التسلسل الهرمي</td><td>وضوح خطوط السلطة من الأعلى للأسفل.</td><td>نظام اتصال واضح وتجنب الفوضى.</td></tr>
+          <tr><td>التفويض والمسؤولية</td><td>منح الصلاحية مع الاحتفاظ بالمسؤولية.</td><td>تطوير الكوادر وتوزيع العبء الإداري.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="callout exam">
+        <span class="lbl">نقطة للامتحان</span>
+        <strong>نطاق الإشراف</strong> = عدد الأفراد، لا نوع المهام ولا ساعات العمل. <strong>وحدة الأمر</strong> = مشرف واحد فقط. هذان المبدآن الأكثر ظهوراً في أسئلة الاختيار من متعدد.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: التمريض كعلم والإدارة ── -->
+  <div class="section">
+    <div class="sec-head"><h2>المحور الرابع: التمريض كعلم والإدارة التمريضية</h2><span class="chev">&#9656;</span></div>
+    <div class="sec-body">
+
+      <h3>التمريض كمهنة وكعلم</h3>
+      <p>التمريض علم وفن تُطبَّق فيه المعرفة العلمية والمهارة العملية لتقديم الرعاية الشاملة للفرد والأسرة والمجتمع.</p>
+      <ul>
+        <li><strong>التمريض كعلم:</strong> يعتمد على نظريات التمريض (Henderson, Orem, Roy…)، ويتضمن عملية التمريض الخمس: التقييم، التشخيص، التخطيط، التنفيذ، التقييم.</li>
+        <li><strong>التمريض كمهنة:</strong> له معايير مهنية ومدونة أخلاقيات، يتطلب ترخيصاً وشهادات معتمدة، تنظمه هيئات مهنية (هيئة التخصصات الصحية).</li>
+      </ul>
+
+      <h3>المقارنة بين التمريض كعلم والإدارة التمريضية</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>وجه المقارنة</th><th>التمريض كعلم</th><th>الإدارة التمريضية</th></tr></thead>
+        <tbody>
+          <tr><td>الهدف</td><td>رعاية المريض مباشرةً.</td><td>تنظيم العمل التمريضي وتوجيهه.</td></tr>
+          <tr><td>التركيز</td><td>الفرد (المريض).</td><td>الفريق والمنظومة.</td></tr>
+          <tr><td>المهارات</td><td>إكلينيكية وتواصلية.</td><td>إدارية وقيادية وتحليلية.</td></tr>
+          <tr><td>الأدوات</td><td>عملية التمريض الخمس.</td><td>وظائف الإدارة الأربع.</td></tr>
+          <tr><td>النتاج</td><td>صحة المريض ورضاه.</td><td>كفاءة الفريق وجودة الرعاية.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>التكامل بين التمريض والإدارة</h3>
+      <p><strong>ليسا متعارضَين — بل متكاملان.</strong> القائد التمريضي الناجح يمتلك الكفاءة الإكلينيكية والقدرة الإدارية في آنٍ واحد.</p>
+      <ul>
+        <li>التمريض كعلم: تقييم المريض، التشخيص التمريضي، الرعاية المباشرة، المهارات الإكلينيكية.</li>
+        <li>الإدارة التمريضية: التخطيط والتنظيم، قيادة الفريق، ضمان الجودة، إدارة الموارد.</li>
+        <li>القائد التمريضي المتكامل: يجمع الاثنين ليقدم رعاية ذات جودة عالية ضمن منظومة فعّالة.</li>
+      </ul>
+
+      <h3>تطبيق عملي: دور الممرضة الإدارية</h3>
+      <div class="callout clinical">
+        <span class="lbl">سيناريو سريري</span>
+        <strong>منى</strong>، Charge Nurse في جناح الجراحة (خبرة 7 سنوات). وصل 3 مرضى جدد في وقت واحد وكوادرها 5 ممرضين فقط. كيف تطبق منى مبادئ الإدارة؟
+        <ul>
+          <li><strong>تقسيم العمل:</strong> توزع المرضى الثلاثة وفق خبرة كل ممرض.</li>
+          <li><strong>وحدة الأمر:</strong> تُصدر التعليمات بنفسها — هي المرجع الوحيد للفريق.</li>
+          <li><strong>التفويض:</strong> تفوّض تغيير ضمادة مريض مستقر مع المتابعة.</li>
+          <li><strong>نطاق الإشراف:</strong> تتابع الخمسة مباشرةً وترصد الحالات الحرجة.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 5: ملخص الوحدة ── -->
+  <div class="section">
+    <div class="sec-head"><h2>ملخص الوحدة الأولى</h2><span class="chev">&#9656;</span></div>
+    <div class="sec-body">
+      <ul>
+        <li><strong>المحور الأول — التعريف:</strong> العلم والفن الذي يُعنى بتنظيم وتوجيه الفريق التمريضي لتقديم رعاية متميزة.</li>
+        <li><strong>المحور الثاني — الأهمية:</strong> تؤثر على المريض، الفريق، والمنشأة — وهي ضرورة وليست خياراً.</li>
+        <li><strong>المحور الثالث — المبادئ:</strong> 5 مبادئ: وحدة الأمر، تقسيم العمل، نطاق الإشراف، التسلسل الهرمي، التفويض.</li>
+        <li><strong>المحور الرابع — التكامل:</strong> التمريض كعلم والإدارة التمريضية متكاملان لا متعارضان — القائد الناجح يمتلك كليهما.</li>
+      </ul>
+      <div class="callout exam">
+        <span class="lbl">نقاط المراجعة</span>
+        <ul>
+          <li>الإدارة التمريضية الجيدة ترتبط مباشرةً بانخفاض معدلات مضاعفات الاستشفاء.</li>
+          <li>رضا المريض يتأثر بجودة الإدارة التمريضية بشكل مُثبَت علمياً.</li>
+          <li>المنشآت الصحية الساعية للاعتماد تُعلي من شأن كفاءة القيادة التمريضية.</li>
+          <li>الإدارة الجيدة تُقلل من معدل دوران الكوادر وتُوفّر تكاليف التوظيف.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════ FLASHCARDS TAB ═══════════════ -->
+<section class="tab" id="flashcards">
+  <p class="intro">اضغط على البطاقة لكشف الإجابة.</p>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+<!-- ═══════════════ GLOSSARY TAB ═══════════════ -->
+<section class="tab" id="glossary">
+  <p class="intro">المصطلحات الرئيسية للوحدة. اكتب للتصفية.</p>
+  <input class="gl-search" id="glSearch" type="text" placeholder="ابحث عن مصطلح..." aria-label="Search glossary">
+  <dl id="glList"></dl>
+</section>
+
+<!-- ═══════════════ MCQ TAB ═══════════════ -->
+<section class="tab" id="mcqs">
+  <p class="intro">أسئلة اختيار من متعدد — سؤال واحد في كل شاشة.</p>
+  <div class="mcq-topbar">
+    <span class="mcq-progress-txt" id="mcqProgressTxt"></span>
+    <div class="mcq-bar"><span id="mcqBar"></span></div>
+  </div>
+  <div id="mcqStage"></div>
+</section>
+
+<footer>Designed &amp; Developed by <strong>Dr. Salaheldin Terair</strong></footer>
+</main>
+
+<!-- ═══════════════ BOTTOM NAVIGATION ═══════════════ -->
+<nav id="nav">
+  <button class="active" data-tab="lecture"><span class="ico">&#128218;</span>المحاضرة</button>
+  <button data-tab="flashcards"><span class="ico">&#127183;</span>البطاقات</button>
+  <button data-tab="glossary"><span class="ico">&#128196;</span>المصطلحات</button>
+  <button data-tab="mcqs"><span class="ico">&#9997;</span>الأسئلة</button>
+</nav>
+
+<script>
+/* ═══════════════════════════════════════════
+   1. CONTENT DATA
+   ═══════════════════════════════════════════ */
+
+var flashcards = [
+  {cat:"تعريفات", q:"ما تعريف الإدارة التمريضية؟", a:"العلم والفن الذي يُعنى بتنظيم وتوجيه وتنسيق جهود الفريق التمريضي لتقديم رعاية صحية متميزة مع الاستخدام الأمثل للموارد، في إطار أهداف المنشأة الصحية."},
+  {cat:"تعريفات", q:"من وضع مقولة \"الإدارة هي فن تحقيق الأهداف من خلال الآخرين\"؟", a:"Mary Parker Follett."},
+  {cat:"المستويات", q:"ما وظيفة الإدارة العليا في التمريض؟", a:"رسم السياسات العامة، الإشراف الاستراتيجي، التنسيق مع إدارة المستشفى. المنصب: مدير التمريض (CNO)."},
+  {cat:"المستويات", q:"ما وظيفة الإدارة التنفيذية في التمريض؟", a:"الإشراف اليومي المباشر على الفريق، تنظيم الجدول، التعامل المباشر مع المرضى. المنصب: Charge Nurse."},
+  {cat:"المبادئ", q:"ما مبدأ وحدة الأمر؟", a:"يتلقى كل ممرض تعليماته ومهامه من مشرف واحد فقط لتجنب الارتباك وتعارض الأوامر."},
+  {cat:"المبادئ", q:"ما مبدأ تقسيم العمل؟", a:"توزيع المهام التمريضية على أفراد الفريق وفق تخصصاتهم وكفاءاتهم لرفع الكفاءة والدقة."},
+  {cat:"المبادئ", q:"ما النطاق المثالي للإشراف في وحدة العناية المركزة (ICU)؟", a:"5–7 ممرضين لكل مشرف."},
+  {cat:"المبادئ", q:"ما نطاق الإشراف الذي يُضعف جودة الإشراف؟", a:"أكثر من 15 ممرضاً — يُضعف الإشراف ويزيد الأخطاء."},
+  {cat:"المبادئ", q:"ما مبدأ التسلسل الهرمي (Chain of Command)؟", a:"تدرّج السلطة والصلاحيات من الأعلى إلى الأسفل: CNO ← مشرف ← Charge Nurse ← ممرض منفذ."},
+  {cat:"المبادئ", q:"ما شروط التفويض الصحيح؟", a:"تحديد المهمة بوضوح، منح الصلاحية اللازمة للتنفيذ، المتابعة والمساءلة عن النتيجة."},
+  {cat:"الأهمية", q:"ما نسبة أخطاء التمريض القابلة للتفادي بنظام إداري سليم؟", a:"70% من أخطاء التمريض يمكن تفاديها بنظام إداري سليم."},
+  {cat:"التكامل", q:"ما الفرق الرئيسي بين التمريض كعلم والإدارة التمريضية؟", a:"التمريض كعلم يركز على المريض (الفرد) بمهارات إكلينيكية. الإدارة التمريضية تركز على الفريق والمنظومة بمهارات إدارية وقيادية. كلاهما متكاملان."},
+  {cat:"المستويات", q:"ما مهمة الإدارة الوسطى (مشرف التمريض)؟", a:"الإشراف على رؤساء الوحدات، ربط الإدارة العليا بالتنفيذية، متابعة الجودة."},
+  {cat:"العناصر", q:"اذكر عناصر الإدارة التمريضية الخمسة.", a:"الموارد البشرية، الموارد المادية، الموارد المعلوماتية، البيئة المؤسسية، معايير الجودة."},
+];
+
+var glossary = [
+  {t:"الإدارة التمريضية (Nursing Management)", d:"العلم والفن الذي يُعنى بتنظيم وتوجيه وتنسيق جهود الفريق التمريضي لتقديم رعاية صحية متميزة."},
+  {t:"CNO — Chief Nursing Officer", d:"مدير التمريض: أعلى منصب تمريضي في المستشفى، مسؤول عن السياسات العامة والإشراف الاستراتيجي."},
+  {t:"Charge Nurse — رئيس التمريض في الوحدة", d:"مستوى الإدارة التنفيذية: مسؤول عن الإشراف اليومي المباشر على الفريق وتنظيم الجدول."},
+  {t:"Span of Control — نطاق الإشراف", d:"عدد الممرضين الذين يستطيع المشرف الواحد الإشراف عليهم بفاعلية في آنٍ واحد."},
+  {t:"Unity of Command — وحدة الأمر", d:"مبدأ إداري: يتلقى كل ممرض تعليماته من مشرف واحد فقط."},
+  {t:"Division of Work — تقسيم العمل", d:"توزيع المهام التمريضية وفق تخصصات وكفاءات أفراد الفريق."},
+  {t:"Chain of Command — التسلسل الهرمي", d:"تدرّج السلطة والصلاحيات من الأعلى إلى الأسفل عبر مستويات إدارية واضحة."},
+  {t:"Delegation — التفويض", d:"منح المرؤوس صلاحية تنفيذ مهمة محددة مع احتفاظ المفوِّض بالمسؤولية النهائية."},
+  {t:"CBAHI", d:"هيئة الاعتماد الصحي السعودية — تضع معايير الاعتماد المؤسسي للمستشفيات في المملكة."},
+  {t:"JCI — Joint Commission International", d:"الهيئة الدولية للاعتماد المشترك — من أرقى هيئات الاعتماد الصحي عالمياً."},
+  {t:"ICU — وحدة العناية المركزة", d:"قسم المستشفى المخصص للمرضى الحرجين ويتطلب نطاق إشراف ضيقاً (5–7 ممرضين)."},
+  {t:"عملية التمريض", d:"المنهجية العلمية لتقديم الرعاية التمريضية: التقييم، التشخيص، التخطيط، التنفيذ، التقييم."},
+  {t:"وظائف الإدارة الأربع", d:"التخطيط، التنظيم، التوجيه، الرقابة — أساس نظرية هنري فايول الإدارية."},
+  {t:"هنري فايول", d:"رائد الإدارة الفرنسي (1841–1925)، وضع المبادئ الأربعة عشر للإدارة سنة 1916."},
+];
+
+var questions = [
+  {
+    q:"يُعرَّف نطاق الإشراف في الإدارة التمريضية بأنه:",
+    options:[
+      "أ) عدد ساعات العمل اليومية للمشرف.",
+      "ب) عدد الممرضين الذين يشرف عليهم المشرف الواحد.",
+      "ج) مستوى السلطة الممنوحة للمشرف.",
+      "د) نوع المهام التي ينفذها المشرف."
+    ],
+    answer:"ب) عدد الممرضين الذين يشرف عليهم المشرف الواحد.",
+    explanation:"نطاق الإشراف هو عدد الأفراد الذين يشرف عليهم المشرف الواحد بشكل مباشر وفعّال، ويختلف بحسب بيئة العمل (5–7 في ICU، 8–10 في الأجنحة العادية)."
+  },
+  {
+    q:"أي المبادئ التالية يضمن عدم تلقي الممرض تعليمات من أكثر من جهة؟",
+    options:[
+      "أ) التفويض.",
+      "ب) تقسيم العمل.",
+      "ج) وحدة الأمر.",
+      "د) التسلسل الهرمي."
+    ],
+    answer:"ج) وحدة الأمر.",
+    explanation:"مبدأ وحدة الأمر ينص على أن يتلقى كل موظف أوامره من مشرف واحد فقط، مما يمنع الازدواجية والتعارض في التعليمات."
+  },
+  {
+    q:"أي المستويات الإدارية التالية هو المسؤول مباشرةً عن الإشراف اليومي على فريق التمريض في الجناح؟",
+    options:[
+      "أ) مدير التمريض (CNO).",
+      "ب) مشرف التمريض (Nursing Supervisor).",
+      "ج) رئيس التمريض في الوحدة (Charge Nurse).",
+      "د) الممرض المنفذ."
+    ],
+    answer:"ج) رئيس التمريض في الوحدة (Charge Nurse).",
+    explanation:"الإدارة التنفيذية ممثلةً في Charge Nurse هي المسؤولة عن الإشراف اليومي المباشر، تنظيم الجدول، والتعامل الفعلي مع المرضى."
+  },
+  {
+    q:"ممرضة تعمل في جناح الجراحة وتوزع مهام تغيير الضمادات على ممرض متخصص في رعاية الجروح بينما تكلف ممرضاً آخر بإعطاء الأدوية. أي مبدأ إداري تطبق؟",
+    options:[
+      "أ) وحدة الأمر.",
+      "ب) تقسيم العمل.",
+      "ج) التسلسل الهرمي.",
+      "د) نطاق الإشراف."
+    ],
+    answer:"ب) تقسيم العمل.",
+    explanation:"تقسيم العمل يعني توزيع المهام التمريضية وفق تخصصات وكفاءات أفراد الفريق لرفع الكفاءة وتقليل الأخطاء."
+  },
+  {
+    q:"ما النطاق المثالي للإشراف في وحدة العناية المركزة (ICU) وفق مبادئ الإدارة التمريضية؟",
+    options:[
+      "أ) 1–3 ممرضين لكل مشرف.",
+      "ب) 5–7 ممرضين لكل مشرف.",
+      "ج) 10–12 ممرضاً لكل مشرف.",
+      "د) 15 ممرضاً أو أكثر لكل مشرف."
+    ],
+    answer:"ب) 5–7 ممرضين لكل مشرف.",
+    explanation:"في وحدات العناية المركزة حيث حالة المرضى حرجة وتتطلب متابعة مكثفة، يُعدّ نطاق 5–7 ممرضين لكل مشرف هو النطاق المثالي."
+  },
+  {
+    q:"مشرف تمريض كلّف ممرضاً خبيراً بالإشراف على مريض ما بعد العملية، لكنه لم يُجرِ أي متابعة لاحقاً. ما الخطأ الإداري الذي ارتكبه المشرف؟",
+    options:[
+      "أ) انتهاك مبدأ وحدة الأمر.",
+      "ب) تفويض دون متابعة.",
+      "ج) تجاوز التسلسل الهرمي.",
+      "د) إهمال تقسيم العمل."
+    ],
+    answer:"ب) تفويض دون متابعة.",
+    explanation:"التفويض الصحيح يستوجب ثلاثة شروط: تحديد المهمة بوضوح، منح الصلاحية اللازمة، والمتابعة والمساءلة. غياب المتابعة يُعدّ من أشيع أخطاء التفويض."
+  },
+  {
+    q:"ما الفرق الجوهري بين التمريض كعلم والإدارة التمريضية؟",
+    options:[
+      "أ) التمريض كعلم مهنة حديثة والإدارة التمريضية قديمة.",
+      "ب) التمريض كعلم يركز على المريض بمهارات إكلينيكية، والإدارة التمريضية تركز على الفريق بمهارات إدارية.",
+      "ج) التمريض كعلم لا يحتاج ترخيصاً بينما الإدارة التمريضية تحتاج.",
+      "د) التمريض كعلم والإدارة التمريضية متعارضان ولا يمكن الجمع بينهما."
+    ],
+    answer:"ب) التمريض كعلم يركز على المريض بمهارات إكلينيكية، والإدارة التمريضية تركز على الفريق بمهارات إدارية.",
+    explanation:"التمريض كعلم يستخدم عملية التمريض الخمس للرعاية المباشرة، بينما الإدارة التمريضية تستخدم وظائف الإدارة الأربع لتنظيم الفريق. كلاهما متكاملان في القائد التمريضي الناجح."
+  },
+  {
+    q:"أيٌّ من التالي يمثل عنصراً من عناصر الإدارة التمريضية؟",
+    options:[
+      "أ) التشخيص التمريضي.",
+      "ب) الرعاية المباشرة للمريض.",
+      "ج) معايير الجودة والاعتماد.",
+      "د) عملية التمريض الخمس."
+    ],
+    answer:"ج) معايير الجودة والاعتماد.",
+    explanation:"عناصر الإدارة التمريضية الخمسة هي: الموارد البشرية، الموارد المادية، الموارد المعلوماتية، البيئة المؤسسية، ومعايير الجودة. أما التشخيص التمريضي وعملية التمريض فتخص التمريض كعلم."
+  },
+];
+
+/* ═══════════════════════════════════════════
+   2. APP ENGINE (do not edit)
+   ═══════════════════════════════════════════ */
+
+/* Tab navigation */
+document.querySelectorAll('#nav button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('#nav button').forEach(function(b){b.classList.remove('active');});
+    document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* Collapsible sections */
+document.querySelectorAll('.section .sec-head').forEach(function(h){
+  h.addEventListener('click',function(){h.parentElement.classList.toggle('open');});
+});
+
+/* Flashcards */
+var fcGrid=document.getElementById('fcGrid');
+flashcards.forEach(function(c){
+  var card=document.createElement('div');
+  card.className='flashcard';
+  card.innerHTML='<div class="fc-inner">'+
+    '<div class="fc-face fc-front"><div class="fc-q">'+c.q+'</div><div class="fc-hint">اضغط للكشف</div></div>'+
+    '<div class="fc-face fc-back"><div class="fc-cat">'+(c.cat||'')+'</div><div class="fc-a">'+c.a+'</div></div>'+
+    '</div>';
+  card.addEventListener('click',function(){card.classList.toggle('flipped');});
+  fcGrid.appendChild(card);
+});
+
+/* Glossary */
+glossary.sort(function(a,b){return a.t.localeCompare(b.t,'ar');});
+var glList=document.getElementById('glList');
+function renderGlossary(f){
+  glList.innerHTML='';f=(f||'').toLowerCase();var shown=0;
+  glossary.forEach(function(g){
+    if(f&&g.t.toLowerCase().indexOf(f)===-1&&g.d.toLowerCase().indexOf(f)===-1)return;
+    shown++;
+    var it=document.createElement('div');it.className='gl-item';
+    it.innerHTML='<dt>'+g.t+'</dt><dd>'+g.d+'</dd>';glList.appendChild(it);
+  });
+  if(!shown)glList.innerHTML='<p class="gl-none">لا توجد نتائج.</p>';
+}
+renderGlossary('');
+document.getElementById('glSearch').addEventListener('input',function(e){renderGlossary(e.target.value);});
+
+/* MCQ engine */
+var stage=document.getElementById('mcqStage');
+var barEl=document.getElementById('mcqBar');
+var progTxt=document.getElementById('mcqProgressTxt');
+var current=0;
+var state=questions.map(function(){return{answered:false,correct:false,chosen:null};});
+
+function renderQuestion(i){
+  var item=questions[i],st=state[i];
+  var opts='';
+  item.options.forEach(function(opt){
+    var cls='mcq-opt',mark='';
+    if(st.answered){
+      if(opt===item.answer){cls+=' correct';mark='<span class="mark">&#10003;</span>';}
+      else if(opt===st.chosen){cls+=' wrong';mark='<span class="mark">&#10007;</span>';}
+    }
+    opts+='<button class="'+cls+'" '+(st.answered?'disabled':'')+
+          ' data-opt="'+encodeURIComponent(opt)+'">'+opt+mark+'</button>';
+  });
+  stage.innerHTML=
+    '<div class="mcq-card">'+
+      '<div class="mcq-num">سؤال '+(i+1)+' من '+questions.length+'</div>'+
+      '<div class="mcq-q">'+item.q+'</div>'+opts+
+      '<div class="mcq-explain'+(st.answered?' show':'')+'"><span class="lbl">التوضيح</span><br>'+item.explanation+'</div>'+
+      '<div class="mcq-nav">'+
+        '<button class="btn ghost" id="mcqPrev"'+(i===0?' disabled':'')+'>السابق</button>'+
+        '<button class="btn" id="mcqNext">'+(i===questions.length-1?'إنهاء':'التالي')+'</button>'+
+      '</div>'+
+    '</div>';
+  stage.querySelectorAll('.mcq-opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(st.answered)return;
+      st.chosen=decodeURIComponent(b.dataset.opt);
+      st.answered=true;st.correct=(st.chosen===item.answer);
+      renderQuestion(i);
+    });
+  });
+  document.getElementById('mcqPrev').addEventListener('click',function(){if(current>0){current--;renderQuestion(current);updateBar();}});
+  document.getElementById('mcqNext').addEventListener('click',function(){
+    if(current<questions.length-1){current++;renderQuestion(current);updateBar();}
+    else{showResult();}
+  });
+  updateBar();
+}
+function updateBar(){
+  var done=state.filter(function(s){return s.answered;}).length;
+  barEl.style.width=(questions.length?(current+1)/questions.length*100:0)+'%';
+  progTxt.textContent='س '+(current+1)+' / '+questions.length+'  •  أُجيب على '+done;
+}
+function showResult(){
+  var right=state.filter(function(s){return s.correct;}).length;
+  var pct=questions.length?Math.round(right/questions.length*100):0;
+  barEl.style.width='100%';progTxt.textContent='اكتمل';
+  stage.innerHTML=
+    '<div class="mcq-result">'+
+      '<div class="big">'+right+' / '+questions.length+'</div>'+
+      '<div class="sub">'+pct+'% إجابات صحيحة</div>'+
+      '<button class="btn ghost" id="mcqRestart">إعادة الاختبار</button>'+
+    '</div>';
+  document.getElementById('mcqRestart').addEventListener('click',function(){
+    current=0;state=questions.map(function(){return{answered:false,correct:false,chosen:null};});
+    renderQuestion(0);
+  });
+}
+if(questions.length)renderQuestion(0);
+</script>
+</body>
+</html>
